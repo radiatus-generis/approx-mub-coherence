@@ -56,7 +56,7 @@ A submission is a single UTF-8 regular JSON file (`<= 10 MiB`, no symlinks, no `
 
 1. **Unitarity constraint**: For every instance and every basis $U_a$ ($1 \le a \le k$),
    $$\|U_a^\dagger U_a - I_d\|_\infty = \max_{0 \le j, l < d} \left| (U_a^\dagger U_a - I_d)_{j, l} \right| \le 10^{-12}.$$
-2. **Coherence evaluation**: Compute $\mu(d, k) = \max_{a < b} \|U_a^\dagger U_b\|_\infty$ and $r(d, k) = \sqrt{d}\,\mu(d, k)$.
+2. **Coherence evaluation**: Compute $\mu(d, k) = \max_{a < b} \|U_a^\dagger U_b\|_{\max}$ and $r(d, k) = \sqrt{d}\,\mu(d, k)$.
 3. **Independent `mpmath` cross-check (`--mpmath`)**: Re-evaluates all inner products and unitarity residuals at 50 decimal digits (`mp.dps = 50`) and verifies agreement with float64 to within $10^{-13}$ as well as $\|U_a^\dagger U_a - I_d\|_\infty \le 10^{-12}$ in `mpmath`.
 4. **Aggregate objective**: Mean normalized coherence across the three instances:
    $$\text{objective} = \frac{1}{3} \left( \sqrt{6}\,\mu(6, 4) + \sqrt{10}\,\mu(10, 4) + \sqrt{12}\,\mu(12, 6) \right).$$
